@@ -13,7 +13,7 @@
     {
       "binding": "DB",
       "database_name": "crash-lab-db",
-      "database_id": "38da4654-7254-4c5c-a7f1-20292a74129a",
+      "database_id": "00000000-0000-0000-0000-000000000000",
       "migrations_dir": "migrations"
     }
   ],
