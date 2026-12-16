@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="Crash Simulator — a virtual-credit flight-risk learning game. No real money, deposits or withdrawals.">
+  <title>Crash Lab — Flight Risk Simulator</title>
+  <link rel="icon" href="/assets/icon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/integration.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">C<span>×</span></span><span>CRASH<span class="brand-muted">LAB</span><small>FLIGHT RISK SIMULATOR</small></span></a>
+    <nav class="top-nav"><a class="active" href="#game">Simulator</a><a href="#history">Round history</a><a href="#learn">Learn</a></nav>
+    <div class="top-actions"><span class="demo-pill"><i></i> DEMO CREDITS ONLY</span><button id="authOpen" class="btn btn-outline">Sign in</button><a id="adminLink" class="btn btn-outline hidden" href="/admin.html">Control room</a><button id="logoutBtn" class="btn btn-outline hidden">Sign out</button></div>
+    <button id="mobileMenu" class="mobile-menu" aria-label="Open menu">☰</button>
+  </header>
+  <main>
+    <section class="hero" id="game">
+      <div class="hero-copy"><div class="eyebrow"><span class="eyebrow-line"></span> SIMULATE · OBSERVE · UNDERSTAND</div>
+        <h1>Every flight has<br><em>a breaking point.</em></h1>
+        <p>Explore exponential growth, probability and risk in a controlled environment. No real money. No deposits. No withdrawals.</p>
+      </div>
+      <div class="hero-meta"><div class="live-indicator"><span></span> LIVE SIMULATION</div><div class="round-meta">ROUND <b id="roundCode">—</b></div></div>
+    </section>
+    <section class="game-layout">
+      <div class="game-main">
+        <div class="flight-card">
+          <div class="flight-head"><div><span class="panel-kicker">FLIGHT TELEMETRY</span><h2>Live trajectory</h2></div>
+            <div class="flight-tools"><button id="soundToggle" class="tool-toggle" type="button" aria-pressed="true">SOUND ON</button><button id="motionToggle" class="tool-toggle" type="button" aria-pressed="false">REDUCED MOTION OFF</button><div class="phase-chip" id="phaseChip"><span></span> CONNECTING</div></div>
+          </div>
+          <div class="flight-scene" id="flightScene">
+            <div class="scene-grid"></div><div class="scene-stars"></div><div class="scene-horizon"></div><div class="trajectory" id="trajectory"></div>
+            <div class="plane-wrap" id="planeWrap"><span class="plane">✈</span><span class="plane-glow"></span></div>
+            <div class="flight-center"><div class="flight-label" id="flightLabel">CONNECTING TO SIMULATION</div><div class="multiplier" id="multiplier">1.00<span>×</span></div><div class="flight-sub" id="flightSub">Waiting for next round</div></div>
+            <div class="scene-coordinates"><span>ALT <b id="altitude">000</b></span><span>VEL <b id="velocity">0.0</b></span><span>RISK <b id="risk">—</b></span></div>
+            <div class="scene-watermark">CRASH<span>LAB</span></div>
+          </div>
+          <div class="history-strip"><span class="panel-kicker">PREVIOUS MULTIPLIERS</span><div id="recentMultipliers" class="recent-multipliers"><span class="muted">Loading rounds…</span></div></div>
+        </div>
+        <div class="lower-grid">
+          <section class="panel bet-panel"><div class="panel-title"><div><span class="panel-kicker">YOUR POSITION</span><h3>Flight controls</h3></div><span class="virtual-tag">VIRTUAL</span></div>
+            <div class="balance-row"><span>Available demo credits</span><strong id="balance">— <small>CR</small></strong></div>
+            <label class="field-label" for="stake">Stake amount <span>5–5,000 CR</span></label>
+            <div class="stake-control"><button id="stakeDown" aria-label="Decrease stake">−</button><input id="stake" type="number" min="5" max="5000" step=".001" value="25"><button id="stakeUp" aria-label="Increase stake">+</button></div>
+            <div class="quick-stakes"><button data-stake="5">5</button><button data-stake="25">25</button><button data-stake="100">100</button><button data-stake="500">500</button><button data-stake="2500">2.5K</button></div>
+            <label class="field-label" for="autoCashout">Auto cash-out <span>OPTIONAL · MAX 25×</span></label>
+            <div class="auto-input"><input id="autoCashout" type="number" min="1.01" max="25" step=".001" placeholder="e.g. 2.000"><span>×</span></div>
+            <button class="auto-preset" data-auto="1.5">1.5×</button><button class="auto-preset" data-auto="2">2×</button><button class="auto-preset" data-auto="3">3×</button><button class="auto-preset" data-auto="5">5×</button>
+            <button id="betBtn" class="btn btn-primary btn-wide" disabled><span>PLACE DEMO BET</span><b>↗</b></button>
+            <button id="cashoutBtn" class="btn btn-cashout btn-wide hidden">CASH OUT <span id="cashoutValue">1.00×</span></button>
+            <p class="control-note" id="controlNote">Sign in to join the next round. Demo credits have no monetary value.</p>
+          </section>
+          <section class="panel activity-panel"><div class="panel-title"><div><span class="panel-kicker">ROUND ACTIVITY</span><h3>Flight manifest</h3></div><span class="live-count"><i></i> LIVE</span></div>
+            <div class="manifest-head"><span>PILOT ID</span><span>STAKE</span><span>STATUS</span></div>
+            <div id="manifest" class="manifest"><div class="empty-state">Waiting for participants…</div></div>
+            <div class="round-totals"><div><span>Total staked</span><b id="totalStaked">0.00 CR</b></div><div><span>Returned</span><b id="totalReturned">0.00 CR</b></div></div>
+          </section>
+        </div>
+      </div>
+      <aside class="side-column">
+        <section class="panel account-panel"><div class="panel-title"><div><span class="panel-kicker">PILOT PROFILE</span><h3 id="profileName">Guest pilot</h3></div><div class="avatar">✦</div></div>
+          <div class="profile-stats"><div><span>DEMO BALANCE</span><b id="sideBalance">—</b></div><div><span>ROUNDS PLAYED</span><b id="played">—</b></div><div><span>SUCCESSFUL EXITS</span><b id="wins">—</b></div></div>
+          <button id="accountBtn" class="text-button">View account details <span>→</span></button>
+        </section>
+        <section class="panel history-panel" id="history"><div class="panel-title"><div><span class="panel-kicker">RECENT FLIGHTS</span><h3>Round history</h3></div><span class="history-icon">↗</span></div><div id="historyList" class="history-list"><div class="empty-state">Loading history…</div></div></section>
+        <section class="learn-card" id="learn"><div class="learn-icon">◈</div><span class="panel-kicker">THE SCIENCE OF CRASH</span><h3>Understand the curve.</h3><p>The source model uses a 70% return parameter (30% theoretical house edge), an exponential multiplier and a 25× cap. Each endpoint is hidden until the round ends; past results do not predict the next one.</p><a href="#learnMore">Explore the mechanics <span>↗</span></a></section>
+      </aside>
+    </section>
+    <section class="learn-section" id="learnMore"><div><span class="eyebrow">BEHIND THE SIMULATION</span><h2>Risk is a calculation.<br><em>Not a prediction.</em></h2></div><div class="learn-copy"><p>Each round draws a hidden endpoint from the source probability model: crash point = 0.70 ÷ a uniform random sample, bounded from 1× to 25× and rounded down to 0.001×. The displayed multiplier grows as exp(0.14 × elapsed seconds). The demo illustrates uncertainty—not a strategy or prediction.</p><p class="disclaimer">Educational simulation only. Credits are fictional points with no cash value and cannot be purchased, transferred, redeemed or withdrawn.</p></div></section>
+  </main>
+  <footer><span>© 2026 CRASH LAB</span><span>BUILT FOR LEARNING · NOT FOR REAL-MONEY GAMBLING</span><span>VIRTUAL CREDIT SIMULATION</span></footer>
+
+  <div id="authModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="authTitle"><div class="modal-backdrop" data-close="auth"></div><div class="modal-card"><button class="modal-close" data-close="auth" aria-label="Close">×</button><span class="panel-kicker">PILOT ACCESS</span><h2 id="authTitle">Welcome aboard.</h2><p class="modal-copy">Sign in or create a pilot profile to receive demo credits.</p><div class="auth-tabs"><button class="selected" data-auth-tab="login">Sign in</button><button data-auth-tab="register">Create account</button></div><form id="authForm"><label class="field-label" for="username">Username</label><input id="username" class="text-input" autocomplete="username" minlength="3" maxlength="20" required><label class="field-label" for="password">Password</label><input id="password" class="text-input" type="password" autocomplete="current-password" required><button class="btn btn-primary btn-wide" type="submit" id="authSubmit">SIGN IN <b>↗</b></button><p id="authMessage" class="form-message"></p></form></div></div>
+  <div id="accountModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="accountTitle"><div class="modal-backdrop" data-close="account"></div><div class="modal-card wide-modal"><button class="modal-close" data-close="account" aria-label="Close">×</button><span class="panel-kicker">PILOT RECORD</span><h2 id="accountTitle">Account overview</h2><div id="accountDetails" class="account-details">Loading…</div></div></div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/audio.js" defer></script><script src="/app.js" defer></script>
+</body></html>

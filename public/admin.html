@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d18"><title>Crash Lab — Control Room</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/admin.css"><link rel="stylesheet" href="/integration.css"></head>
+<body>
+  <header class="topbar"><a class="brand" href="/"><span class="brand-mark">C<span>×</span></span><span>CRASH<span class="brand-muted">LAB</span><small>CONTROL ROOM</small></span></a><div class="top-actions"><a class="btn btn-outline" href="/">← Back to simulator</a><button id="adminLogout" class="btn btn-outline">Sign out</button></div></header>
+  <main class="admin-main">
+    <div class="admin-heading"><div><span class="eyebrow">SYSTEM OPERATIONS</span><h1>Control <em>room.</em></h1><p>Manage pilot accounts and virtual demo credits. All adjustments are recorded in the audit trail.</p></div><span class="demo-pill"><i></i> VIRTUAL CREDITS ONLY</span></div>
+    <div id="adminError" class="admin-error hidden"></div>
+    <section class="admin-stats">
+      <article class="panel stat"><span>REGISTERED PILOTS</span><b id="usersTotal">—</b><small id="usersActive">— active</small></article>
+      <article class="panel stat"><span>ROUNDS GENERATED</span><b id="roundsTotal">—</b><small>Since simulator launch</small></article>
+      <article class="panel stat"><span>DEMO CREDITS IN CIRCULATION</span><b id="creditsTotal">—</b><small>Fictional points only</small></article>
+      <article class="panel stat"><span>VIRTUAL RESERVE</span><b id="reserveTotal">—</b><small id="integrityState">Checking point integrity…</small></article>
+    </section>
+    <section class="panel game-control"><div><span class="panel-kicker">ROUND CONTROL</span><h3>Simulation status: <b id="gameState">—</b></h3><p id="gameControlNote">The current flight will finish before the simulator pauses.</p></div><button id="gameControlButton" class="btn btn-outline">STOP AFTER ROUND</button></section>
+    <section class="admin-content">
+      <article class="panel admin-users"><div class="panel-title"><div><span class="panel-kicker">PILOT DIRECTORY</span><h3>Player accounts</h3></div><input id="userSearch" class="admin-search" placeholder="Search username…"></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>PILOT</th><th>DEMO CREDITS</th><th>STATUS</th><th>JOINED</th><th>ACTIONS</th></tr></thead><tbody id="userRows"><tr><td colspan="5">Loading accounts…</td></tr></tbody></table></div></article>
+      <article class="panel admin-rounds"><div class="panel-title"><div><span class="panel-kicker">ROUND RECORD</span><h3>Recent flights</h3></div></div><div id="adminRounds" class="history-list"></div></article>
+    </section>
+    <section class="panel audit-panel"><div class="panel-title"><div><span class="panel-kicker">ACCOUNTABILITY</span><h3>Administrative audit trail</h3></div></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>TIME</th><th>ADMIN</th><th>ACTION</th><th>TARGET</th><th>DETAILS</th></tr></thead><tbody id="auditRows"><tr><td colspan="5">Loading audit trail…</td></tr></tbody></table></div></section>
+  </main>
+  <div id="creditModal" class="modal hidden"><div class="modal-backdrop" data-close></div><div class="modal-card"><button class="modal-close" data-close>×</button><span class="panel-kicker">DEMO CREDIT ADJUSTMENT</span><h2 id="creditTitle">Adjust pilot balance</h2><p class="modal-copy">This changes fictional points only. Enter a positive or negative amount (up to three decimals) and provide a reason.</p><form id="creditForm"><input id="targetId" type="hidden"><label class="field-label">Amount (+ / −)</label><input id="creditAmount" class="text-input" type="number" step=".001" min="-100000" max="100000" required><label class="field-label">Reason</label><input id="creditReason" class="text-input" maxlength="120" minlength="4" required><button class="btn btn-primary btn-wide">SAVE ADJUSTMENT</button><p id="creditMessage" class="form-message"></p></form></div></div>
+  <div id="toast" class="toast"></div><script src="/admin.js" defer></script>
+</body></html>

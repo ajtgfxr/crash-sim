@@ -1,0 +1,33 @@
+{
+  "name": "crash-simulator-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Virtual-credit educational Crash Simulator web application",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "create-admin": "node scripts/create-admin.js",
+    "test": "node --test",
+    "cf:dev": "wrangler dev",
+    "cf:db:create": "wrangler d1 create crash-lab-db",
+    "cf:db:migrate:local": "wrangler d1 migrations apply crash-lab-db --local",
+    "cf:db:migrate:remote": "wrangler d1 migrations apply crash-lab-db --remote",
+    "cf:admin:local": "node scripts/create-d1-admin.mjs --local",
+    "cf:admin:remote": "node scripts/create-d1-admin.mjs --remote",
+    "cf:deploy": "wrangler deploy",
+    "cf:tail": "wrangler tail"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.8.1",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.174.0"
+  }
+}
